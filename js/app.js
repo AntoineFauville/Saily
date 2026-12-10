@@ -175,21 +175,14 @@
   });
 
   /* ================================================================ TRAIN */
-  // Trainers planned but not built yet — shown as "coming soon" on the Train tab.
-  const PLANNED_TRAINERS = [
-    ['🪢', 'Knot trainer', 'Watch each knot form step by step, then test yourself on which knot to use.'],
-    ['📯', 'Sound signals', 'Hear the horn and bell signals and name them.'],
-    ['🌊', 'Tide lab', 'Rule of twelfths, depth under the keel, bridges and drying heights.'],
-    ['📐', 'Course to steer & compass', 'Vector triangles and true ↔ magnetic ↔ compass drills.'],
-    ['🌦️', 'Weather lab', 'Beaufort sea states and Buys Ballot’s law.'],
-    ['📻', 'Mayday builder', 'Put a Mayday call in the right order and practise the phonetic alphabet.']
-  ];
+  // Trainers planned but not built yet — shown as "coming soon" on the Train tab (empty = all built).
+  const PLANNED_TRAINERS = [];
   route(/^\/train$/, function () {
     setView(
       '<h1>Trainers</h1><p class="muted">Interactive drills — the fastest way to make the hard stuff stick.</p>' +
       '<div class="grid two">' + S.trainers.map((t) => { const r = st.trainers[t.id]; return '<a class="card trainer-card" href="#/train/' + t.id + '"><div class="row between"><span class="icon">' + t.icon + '</span>' + (r ? '<span class="chip ok">played ' + r.plays + '×' + (r.best ? ' · best ' + r.best : '') + '</span>' : '<span class="chip">new</span>') + '</div><h3>' + t.title + '</h3><p>' + t.desc + '</p></a>'; }).join('') + '</div>' +
-      '<div class="section-title"><h2>Coming soon</h2></div>' +
-      '<div class="grid two">' + PLANNED_TRAINERS.map((t) => '<div class="card trainer-card flat" style="opacity:.6"><div class="row between"><span class="icon">' + t[0] + '</span><span class="chip">soon</span></div><h3>' + t[1] + '</h3><p>' + t[2] + '</p></div>').join('') + '</div>'
+      (PLANNED_TRAINERS.length ? '<div class="section-title"><h2>Coming soon</h2></div>' +
+      '<div class="grid two">' + PLANNED_TRAINERS.map((t) => '<div class="card trainer-card flat" style="opacity:.6"><div class="row between"><span class="icon">' + t[0] + '</span><span class="chip">soon</span></div><h3>' + t[1] + '</h3><p>' + t[2] + '</p></div>').join('') + '</div>' : '')
     );
   });
   route(/^\/train\/([\w-]+)$/, function (m, params) {

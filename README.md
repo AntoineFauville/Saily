@@ -9,7 +9,18 @@ A phone-friendly study app for the **RYA Day Skipper theory** exam, with extras 
 - **🔖 “Hard to remember” bookmarks**: tap *Hard?* on any lesson card, flashcard or quiz question and drill them later.
 - **327 flashcards** with spaced repetition (Leitner boxes). Each lesson you mark as learned adds its cards to your daily review.
 - **198 quiz questions** with explanations: quick quizzes, module quizzes, weak spots, bookmarked questions and a timed 40-question mock exam.
-- **Trainers**: a points-of-sail & sail-trim simulator, with more trainers planned (knots, night lights, buoyage, sound signals, give-way, tides, course to steer, weather, Mayday builder).
+- **11 interactive trainers**:
+  - **Chart Room**: traditional chartwork on a fictional paper chart, with dividers, a plotter, positions, variation, a three-point fix, DR/EP and course to steer.
+  - **Knot trainer**: step-by-step animated knots plus a "which knot?" quiz.
+  - **Night lights & day shapes**.
+  - **Buoyage A & B**, including real-time light rhythms.
+  - **Who gives way?**
+  - **Sound signals**, with real horn and bell sounds.
+  - **Tide lab**: rule of twelfths and exam-style problems.
+  - **Compass & vectors**.
+  - **Weather lab**: Beaufort and Buys Ballot.
+  - **Mayday builder**.
+  - **Points of sail & trim** simulator.
 - XP, ranks and a daily streak. Light and dark themes. Export and import of progress between devices.
 
 Facts were checked against official sources (COLREGs text, Met Office glossary & Beaufort scale, GOV.UK/HM Coastguard radio procedures, RYA safety pages, IALA). The full list is on the in-app **Sources** page. Saily is a study aid and is not affiliated with the RYA.
