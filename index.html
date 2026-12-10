@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Saily — Day Skipper Companion</title>
+  <meta name="description" content="Learn to sail and prepare for the RYA Day Skipper theory exam: lessons, interactive trainers, flashcards, bookmarks and mock exams.">
+  <meta name="theme-color" content="#0b2545">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Saily">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#view">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="Saily home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 L16 24 L5 24 Z" fill="currentColor" opacity=".95"/><path d="M18 7 L18 24 L27 24 Z" fill="currentColor" opacity=".6"/><path d="M3 26 Q16 31 29 26" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+      <span>Saily</span>
+    </a>
+    <div class="topstats" id="topstats"></div>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <nav class="tabbar" aria-label="Main">
+    <a href="#/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+    <a href="#/learn" data-tab="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM6 19h13v2H6a2 2 0 0 1 0-2z"/></svg><span>Learn</span></a>
+    <a href="#/train" data-tab="train"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3 2.2 6.8L12 19l-2.2-7.2z"/></svg><span>Train</span></a>
+    <a href="#/review" data-tab="review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12a1 1 0 0 1 1 1v19l-7-4-7 4V3a1 1 0 0 1 1-1z"/></svg><span>Review</span><b class="badge" id="reviewBadge" hidden></b></a>
+    <a href="#/quiz" data-tab="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 16h-2v-2h2zm2.1-7.8-.9.9c-.7.7-1.2 1.3-1.2 2.9h-2v-.5c0-1.1.5-2.1 1.2-2.8l1.2-1.3A2 2 0 1 0 10 8H8a4 4 0 1 1 7.1 2.2z"/></svg><span>Quiz</span></a>
+  </nav>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/core.js"></script>
+  <script src="js/figs.js"></script>
+  <script src="js/content/01-basics.js"></script>
+  <script src="js/content/02-ropes-anchoring.js"></script>
+  <script src="js/content/03-safety-radio.js"></script>
+  <script src="js/content/04-rules-lights.js"></script>
+  <script src="js/content/05-buoyage.js"></script>
+  <script src="js/content/06-navigation.js"></script>
+  <script src="js/content/07-tides.js"></script>
+  <script src="js/content/08-weather.js"></script>
+  <script src="js/content/09-passage-world.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/trainers/chart.js"></script>
+  <script src="js/trainers/lights.js"></script>
+  <script src="js/trainers/buoys.js"></script>
+  <script src="js/trainers/giveway.js"></script>
+  <script src="js/trainers/sail.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
