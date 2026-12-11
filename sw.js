@@ -1,10 +1,10 @@
 /* Saily service worker: cache the app so it works offline on a phone.
    Strategy: serve from cache immediately, refresh the cache in the background (stale-while-revalidate).
    Bump VERSION when you publish changes so old caches are cleared. */
-const VERSION = 'saily-v3';
+const VERSION = 'saily-v4';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'css/style.css',
-  'js/core.js', 'js/figs.js',
+  'js/core.js', 'js/gate.js', 'js/figs.js',
   'js/content/01-basics.js', 'js/content/02-ropes-anchoring.js', 'js/content/03-safety-radio.js',
   'js/content/04-rules-lights.js', 'js/content/05-buoyage.js', 'js/content/06-navigation.js',
   'js/content/07-tides.js', 'js/content/08-weather.js', 'js/content/09-passage-world.js',

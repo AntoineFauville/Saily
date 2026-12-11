@@ -268,7 +268,7 @@ a.card.module { display: flex; }
 
 /* ---------- forms ---------- */
 label.field { display: block; font-size: .85rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
-input[type="text"], input[type="number"], input[type="date"], input[type="time"], select, textarea { width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
+input[type="text"], input[type="number"], input[type="date"], input[type="time"], input[type="password"], select, textarea { width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
 input[type="range"] { width: 100%; accent-color: var(--sea); min-height: 32px; }
 .slider-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; }
 .slider-row label { font-weight: 700; font-size: .9rem; }
@@ -316,6 +316,20 @@ input[type="range"] { width: 100%; accent-color: var(--sea); min-height: 32px; }
 @keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .confetti { position: fixed; top: -10px; width: 9px; height: 14px; z-index: 60; pointer-events: none; animation: fall 1.6s ease-in forwards; border-radius: 2px; }
 @keyframes fall { to { transform: translateY(105vh) rotate(720deg); opacity: .8; } }
+
+/* ---------- access gate ---------- */
+html.locked .topbar, html.locked main, html.locked .tabbar, html.locked .skip { display: none !important; }
+html.locked body { padding-bottom: 0; }
+#gate { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px; background: linear-gradient(160deg, #0b2545 0%, #0c5e72 60%, #13a3b6 100%); }
+.gate-card { width: min(100%, 380px); background: var(--surface); color: var(--text); border-radius: 20px; padding: 28px 22px; box-shadow: 0 20px 50px rgba(0,0,0,.35); text-align: center; }
+.gate-card h1 { margin: 6px 0 2px; }
+.gate-card p { color: var(--muted); margin-bottom: 18px; }
+.gate-card .field { text-align: left; }
+.gate-card input { margin-bottom: 12px; text-align: center; font-size: 1.1rem; letter-spacing: .08em; }
+.gate-logo { width: 56px; height: 56px; color: var(--sea); }
+.gate-err { color: var(--bad) !important; min-height: 1.4em; margin: 10px 0 0 !important; font-weight: 600; }
+.shake { animation: shake .35s; }
+@keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
 
 /* ---------- misc ---------- */
 .kbd-row { display: flex; gap: 6px; flex-wrap: wrap; }

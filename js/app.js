@@ -488,7 +488,7 @@
       '<div class="card"><h2>Your progress</h2><p>' + st.xp + ' XP · ' + Object.keys(st.lessons).length + ' lessons · ' + Object.keys(st.srs).length + ' cards in deck · ' + S.bm.count() + ' bookmarks · best streak ' + (st.streak.best || 0) + ' days</p>' +
       '<p class="muted">Progress is saved on this device only. To move it between your phone and computer, export a backup here and import it on the other device.</p>' +
       '<div class="row"><button class="btn secondary" id="exportBtn">⬇ Export backup</button><label class="btn secondary" for="importFile">⬆ Import backup</label><input type="file" id="importFile" accept="application/json,.json" hidden></div>' +
-      '<hr><button class="btn danger small" id="resetBtn">Reset all progress</button></div>' +
+      '<hr><div class="row"><button class="btn secondary small" id="lockBtn">🔒 Lock the app on this device</button><button class="btn danger small" id="resetBtn">Reset all progress</button></div></div>' +
       '<div class="card"><h2>Install on your phone</h2><p class="mb0">Open Saily in your phone’s browser, then use <b>Add to Home Screen</b> (Safari: Share → Add to Home Screen; Chrome: ⋮ → Install app). It then works offline — perfect on board.</p></div>'
     );
     document.getElementById('examDate').onchange = (e) => { st.examDate = e.target.value; S.save(); U.toast('Exam date saved'); };
@@ -510,11 +510,12 @@
       r.onload = () => { try { S.importData(r.result); S.applyTheme(); U.toast('Backup imported ✓'); go(); } catch (err) { U.toast('Could not import: ' + err.message); } };
       r.readAsText(f);
     };
+    document.getElementById('lockBtn').onclick = () => { if (S.lockApp) S.lockApp(); };
     document.getElementById('resetBtn').onclick = () => { if (confirm('Delete all progress, bookmarks and flashcard history on this device? This cannot be undone.')) { S.resetData(); S.applyTheme(); U.toast('Progress reset'); go(); } };
   });
 
   /* ================================================================ boot */
-  go();
+  S.whenUnlocked(go); // the access gate (js/gate.js) starts the app once the code is entered
   // Offline support when hosted (e.g. GitHub Pages). Skipped on localhost so edits show up immediately while developing.
   const isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   if ('serviceWorker' in navigator && location.protocol === 'https:' && !isLocal) {
